@@ -2,7 +2,7 @@
 
 Educational implementations and mathematical analysis of public-key cryptography, written to document what I learn while preparing for graduate studies in cryptography.
 
-> **Warning: educational code only.** Nothing here is constant-time, audited or suitable for protecting real data. The textbook RSA implementation is deterministic, malleable and unpadded; it is not secure. For real applications, use a vetted library such as [`cryptography`](https://cryptography.io/). See [`docs/threat-model.md`](docs/threat-model.md).
+> **Warning: educational code only.** Nothing here is constant-time, audited or suitable for protecting real data. Textbook RSA is deterministic, malleable and unpadded; Diffie-Hellman here is unauthenticated and its raw secret is not a derived key. These implementations are not secure. For real applications, use a vetted library such as [`cryptography`](https://cryptography.io/). See [`docs/threat-model.md`](docs/threat-model.md).
 
 ## Current content
 
@@ -10,11 +10,13 @@ Educational implementations and mathematical analysis of public-key cryptography
 | ------ | ------- | ------ |
 | `crypto_lab.number_theory` | gcd, extended Euclid, modular inverse, modular exponentiation, Miller-Rabin primality test | Done, tested |
 | `crypto_lab.rsa` | Textbook RSA key generation, integer encryption/decryption, and CRT decryption | Done, tested; educational only |
+| `crypto_lab.diffie_hellman` | Finite-field key exchange, RFC 3526 group 14, and public-key validation | Done, tested; unauthenticated |
+| `crypto_lab.discrete_log` | Baby-step giant-step discrete-logarithm demonstration | Done, tested; resource-limited |
 
 ## Roadmap
 
 - [x] RSA (key generation, textbook encryption, and a written analysis of why textbook RSA is insecure)
-- [ ] Diffie-Hellman key exchange and the discrete logarithm problem
+- [x] Diffie-Hellman key exchange and the discrete logarithm problem
 - [ ] Elliptic-curve arithmetic over prime fields
 - [ ] Benchmarks and complexity comparisons
 - [ ] Study notes on NIST post-quantum standards

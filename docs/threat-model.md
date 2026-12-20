@@ -7,13 +7,13 @@ This repository exists for learning and for documenting mathematical ideas. It i
 ## Out of scope
 
 - Protection against side-channel attacks (timing, cache, power). Python integers are not constant-time.
-- Secure random number generation for key material beyond the use of `secrets` in the primality test.
-- Padding schemes, authenticated encryption, protocol design and key management.
+- Production assurance for key generation, despite use of Python's `secrets` module.
+- Padding schemes, key derivation, authenticated exchanges, protocol design and key management.
 
 ## Consequences
 
 - Do not encrypt, sign or authenticate real data with this code.
-- Textbook constructions implemented here (for example plain RSA, once added) are deliberately simple and have known weaknesses. These weaknesses will be documented next to the code.
+- Textbook constructions implemented here (including plain RSA and unauthenticated Diffie-Hellman) are deliberately simple and have known weaknesses. These weaknesses are documented next to the code.
 
 ## Recommended alternatives for real use
 

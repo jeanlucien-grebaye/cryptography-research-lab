@@ -116,3 +116,16 @@ def is_probable_prime(n: int, rounds: int = 40) -> bool:
     else:
         bases = tuple(2 + secrets.randbelow(n - 3) for _ in range(rounds))
     return all(_is_strong_probable_prime(n, a, d, s) for a in bases)
+
+
+def generate_prime(bits: int) -> int:
+    """Generate an odd probable prime with exactly `bits` bits.
+
+    Complexity: expected O(bits) candidate tests, based on the density of primes.
+    """
+    if bits < 2:
+        raise ValueError("bits must be at least 2")
+    while True:
+        candidate = secrets.randbits(bits) | (1 << (bits - 1)) | 1
+        if is_probable_prime(candidate):
+            return candidate

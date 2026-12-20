@@ -3,7 +3,14 @@ import random
 
 import pytest
 
-from crypto_lab import extended_gcd, gcd, is_probable_prime, mod_inverse, mod_pow
+from crypto_lab import (
+    extended_gcd,
+    gcd,
+    generate_prime,
+    is_probable_prime,
+    mod_inverse,
+    mod_pow,
+)
 
 
 def _naive_is_prime(n: int) -> bool:
@@ -96,3 +103,15 @@ def test_large_known_primes_and_composites():
     assert is_probable_prime(2**89 - 1)  # Mersenne prime
     assert not is_probable_prime(2**67 - 1)  # composite: 193707721 * 761838257287
     assert not is_probable_prime((2**61 - 1) * (2**89 - 1))
+
+
+def test_generate_prime_has_requested_bit_length_and_is_probable_prime():
+    prime = generate_prime(128)
+    assert prime.bit_length() == 128
+    assert prime & 1
+    assert is_probable_prime(prime)
+
+
+def test_generate_prime_rejects_too_few_bits():
+    with pytest.raises(ValueError):
+        generate_prime(1)

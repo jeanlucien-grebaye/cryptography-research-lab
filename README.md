@@ -2,17 +2,18 @@
 
 Educational implementations and mathematical analysis of public-key cryptography, written to document what I learn while preparing for graduate studies in cryptography.
 
-> **Warning: educational code only.** Nothing here is constant-time, audited or suitable for protecting real data. For real applications, use a vetted library such as [`cryptography`](https://cryptography.io/). See [`docs/threat-model.md`](docs/threat-model.md).
+> **Warning: educational code only.** Nothing here is constant-time, audited or suitable for protecting real data. The textbook RSA implementation is deterministic, malleable and unpadded; it is not secure. For real applications, use a vetted library such as [`cryptography`](https://cryptography.io/). See [`docs/threat-model.md`](docs/threat-model.md).
 
 ## Current content
 
 | Module | Content | Status |
 | ------ | ------- | ------ |
 | `crypto_lab.number_theory` | gcd, extended Euclid, modular inverse, modular exponentiation, Miller-Rabin primality test | Done, tested |
+| `crypto_lab.rsa` | Textbook RSA key generation, integer encryption/decryption, and CRT decryption | Done, tested; educational only |
 
 ## Roadmap
 
-- [ ] RSA (key generation, textbook encryption, and a written analysis of why textbook RSA is insecure)
+- [x] RSA (key generation, textbook encryption, and a written analysis of why textbook RSA is insecure)
 - [ ] Diffie-Hellman key exchange and the discrete logarithm problem
 - [ ] Elliptic-curve arithmetic over prime fields
 - [ ] Benchmarks and complexity comparisons
